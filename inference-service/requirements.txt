@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+openai
+python-dotenv
+psutil
+numpy
+scikit-learn
+joblib
+sentence-transformers
+faiss-cpu

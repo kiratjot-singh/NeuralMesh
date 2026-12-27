@@ -1,0 +1,70 @@
+{
+  "numDocs": 3,
+  "numQueries": 6,
+  "mrr": 1.0,
+  "avgLatencyMs": 3.62,
+  "metricsByK": {
+    "@1": {
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    "@3": {
+      "recall": 1.0,
+      "precision": 0.3333
+    },
+    "@5": {
+      "recall": 1.0,
+      "precision": 0.2
+    }
+  },
+  "cases": [
+    {
+      "query": "How many compatible devices does Beacon B7 support?",
+      "expectedDoc": "02-product-catalog.md",
+      "firstRelevantRank": 1,
+      "reciprocalRank": 1.0,
+      "latencyMs": 6.69,
+      "topResultDoc": "02-product-catalog.md"
+    },
+    {
+      "query": "What is the battery life of Beacon B7?",
+      "expectedDoc": "02-product-catalog.md",
+      "firstRelevantRank": 1,
+      "reciprocalRank": 1.0,
+      "latencyMs": 2.76,
+      "topResultDoc": "02-product-catalog.md"
+    },
+    {
+      "query": "What does the L2 semantic cache use?",
+      "expectedDoc": "01-architecture-overview.md",
+      "firstRelevantRank": 1,
+      "reciprocalRank": 1.0,
+      "latencyMs": 2.77,
+      "topResultDoc": "01-architecture-overview.md"
+    },
+    {
+      "query": "How does the Express gateway stream responses?",
+      "expectedDoc": "01-architecture-overview.md",
+      "firstRelevantRank": 1,
+      "reciprocalRank": 1.0,
+      "latencyMs": 3.02,
+      "topResultDoc": "01-architecture-overview.md"
+    },
+    {
+      "query": "Which tiers does the ML router classify prompts into?",
+      "expectedDoc": "03-router-policy.md",
+      "firstRelevantRank": 1,
+      "reciprocalRank": 1.0,
+      "latencyMs": 3.56,
+      "topResultDoc": "03-router-policy.md"
+    },
+    {
+      "query": "How does adaptive rate limiting protect upstream endpoints?",
+      "expectedDoc": "03-router-policy.md",
+      "firstRelevantRank": 1,
+      "reciprocalRank": 1.0,
+      "latencyMs": 2.9,
+      "topResultDoc": "03-router-policy.md"
+    }
+  ]
+}

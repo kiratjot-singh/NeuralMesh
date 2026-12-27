@@ -1,0 +1,142 @@
+[
+    {
+        "id": 1,
+        "category": "FACTUAL",
+        "difficulty": "EASY",
+        "expectedTokens": 20,
+        "prompt": "What is Docker?"
+    },
+    {
+        "id": 2,
+        "category": "FACTUAL",
+        "difficulty": "EASY",
+        "expectedTokens": 20,
+        "prompt": "What is Redis?"
+    },
+    {
+        "id": 3,
+        "category": "FACTUAL",
+        "difficulty": "EASY",
+        "expectedTokens": 20,
+        "prompt": "What is Kubernetes?"
+    },
+    {
+        "id": 4,
+        "category": "FACTUAL",
+        "difficulty": "EASY",
+        "expectedTokens": 20,
+        "prompt": "What is PostgreSQL?"
+    },
+    {
+        "id": 5,
+        "category": "FACTUAL",
+        "difficulty": "EASY",
+        "expectedTokens": 20,
+        "prompt": "What is MongoDB?"
+    },
+    {
+        "id": 6,
+        "category": "EXPLANATION",
+        "difficulty": "MEDIUM",
+        "expectedTokens": 80,
+        "prompt": "Explain database replication with an example."
+    },
+    {
+        "id": 7,
+        "category": "EXPLANATION",
+        "difficulty": "MEDIUM",
+        "expectedTokens": 80,
+        "prompt": "Explain Docker vs Virtual Machines."
+    },
+    {
+        "id": 8,
+        "category": "EXPLANATION",
+        "difficulty": "MEDIUM",
+        "expectedTokens": 80,
+        "prompt": "Explain ACID properties."
+    },
+    {
+        "id": 9,
+        "category": "EXPLANATION",
+        "difficulty": "MEDIUM",
+        "expectedTokens": 80,
+        "prompt": "Explain JWT Authentication."
+    },
+    {
+        "id": 10,
+        "category": "EXPLANATION",
+        "difficulty": "MEDIUM",
+        "expectedTokens": 80,
+        "prompt": "Explain HTTP request lifecycle."
+    },
+    {
+        "id": 11,
+        "category": "SYSTEM_DESIGN",
+        "difficulty": "HARD",
+        "expectedTokens": 200,
+        "prompt": "Design a URL Shortener for 100 million users."
+    },
+    {
+        "id": 12,
+        "category": "SYSTEM_DESIGN",
+        "difficulty": "HARD",
+        "expectedTokens": 200,
+        "prompt": "Design a scalable chat application."
+    },
+    {
+        "id": 13,
+        "category": "SYSTEM_DESIGN",
+        "difficulty": "HARD",
+        "expectedTokens": 200,
+        "prompt": "Explain CAP theorem."
+    },
+    {
+        "id": 14,
+        "category": "SYSTEM_DESIGN",
+        "difficulty": "HARD",
+        "expectedTokens": 200,
+        "prompt": "Explain Raft Consensus Algorithm."
+    },
+    {
+        "id": 15,
+        "category": "SYSTEM_DESIGN",
+        "difficulty": "HARD",
+        "expectedTokens": 200,
+        "prompt": "Compare PostgreSQL, MongoDB and Cassandra."
+    },
+    {
+        "id": 16,
+        "category": "ML",
+        "difficulty": "HARD",
+        "expectedTokens": 200,
+        "prompt": "Explain Transformer architecture."
+    },
+    {
+        "id": 17,
+        "category": "ML",
+        "difficulty": "HARD",
+        "expectedTokens": 200,
+        "prompt": "Explain Attention Mechanism."
+    },
+    {
+        "id": 18,
+        "category": "ML",
+        "difficulty": "HARD",
+        "expectedTokens": 200,
+        "prompt": "Explain Gradient Descent."
+    },
+    {
+        "id": 19,
+        "category": "ML",
+        "difficulty": "HARD",
+        "expectedTokens": 200,
+        "prompt": "Difference between CNN and Transformer."
+    },
+    {
+        "id": 20,
+        "category": "ML",
+        "difficulty": "HARD",
+        "expectedTokens": 200,
+        "prompt": "Explain LLM fine tuning."
+    }
+]

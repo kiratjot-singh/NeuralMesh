@@ -1,0 +1,86 @@
+What is an API?
+What is Git?
+What does DNS stand for?
+What is a primary key?
+What is 15% of 240?
+Name three HTTP methods.
+What is a Docker image?
+What is the capital of Japan?
+What is RAM?
+What does SQL stand for?
+What is a variable in programming?
+What is localhost?
+What is JSON?
+Which port does HTTPS use by default?
+What is a Git branch?
+Convert 45 kilometres to miles.
+What is a compiler?
+What is a foreign key?
+Define latency in one sentence.
+What is an environment variable?
+What is Nginx used for?
+What is a stack data structure?
+Give a synonym for reliable.
+What is CI/CD?
+What is the binary form of 13?
+What is a REST endpoint?
+What is an IP address?
+What does the ls command do?
+What is a boolean?
+What is caching?
+Write a Python function that checks whether a string is a palindrome.
+Write a SQL query to find the second highest salary in an employees table.
+Explain the difference between processes and threads with an example.
+How does a hash map handle collisions?
+Write an Express middleware that logs each request's method, path and duration.
+Explain database indexing and when an index can hurt performance.
+What happens when you run docker compose up?
+Explain the difference between TCP and UDP and when to use each.
+Write a JavaScript debounce function and explain it.
+How does JWT differ from session based authentication?
+Explain optimistic versus pessimistic locking.
+Write a Dockerfile for a Node.js app using a multi-stage build.
+Solve for x: 3x^2 - 12x + 9 = 0, showing the steps.
+Explain how HTTPS establishes a secure connection.
+What is the time complexity of merge sort, and why?
+Explain the four database isolation levels.
+Write a bash script that deletes log files older than 7 days.
+Explain how a load balancer performs health checks.
+How does the JavaScript event loop handle promises and timers?
+Explain overfitting and three ways to reduce it.
+Write binary search in Python and handle the edge cases.
+What is the difference between a left join and an inner join? Give an example.
+Explain how Redis can be used for rate limiting.
+A fair die is rolled twice. What is the probability that the sum is 8?
+Explain idempotency in REST APIs with examples.
+How would you debug a container that keeps restarting?
+Explain database normalization up to third normal form.
+What is a race condition? Show one in code and fix it.
+Explain the difference between horizontal and vertical scaling.
+Write a GitHub Actions workflow that runs tests on every pull request.
+Design a distributed rate limiter for an API serving one million requests per second.
+Design a job scheduler that never loses a job when a worker crashes.
+Implement an LRU cache in C++ with O(1) get and put, and justify the design.
+This Node service's memory grows until it crashes. Give a systematic plan to find the leak.
+Design a payment system that never charges a customer twice.
+Write an algorithm to find the median of two sorted arrays in logarithmic time and prove it works.
+Explain how Raft stays safe when a network partition creates two leaders.
+Design a news feed for 50 million users and compare fan-out on write with fan-out on read.
+Prove that there are infinitely many prime numbers, then explain why the proof works.
+Migrate a 2 TB PostgreSQL table to a new schema with zero downtime. Give the full plan.
+Write a thread-safe bounded blocking queue in Java and explain possible deadlocks.
+Design a multi-region key-value store and discuss the consistency trade-offs.
+A query became 100 times slower after the table grew. How would you diagnose and fix it?
+Derive the gradient of logistic regression loss and write vectorised NumPy code for it.
+Design a log aggregation system that ingests 10 TB per day.
+Find the longest increasing subsequence in O(n log n) and explain the invariant.
+How would you secure a platform that builds and runs untrusted user code?
+Explain consistent hashing, implement it, and analyse what happens when a node joins.
+Design a real-time collaborative text editor and compare CRDTs with operational transforms.
+Three services form a distributed transaction. Compare two-phase commit with the saga pattern for it.
+Given intermittent 502 errors behind a load balancer, list the likely causes and how to confirm each.
+Design a video streaming service's upload and transcoding pipeline.
+Write a SQL query for each user's longest streak of consecutive login days.
+Explain how a transformer's self-attention works, including the matrix dimensions.
+Design an online judge that isolates submissions and scales during contests.
+Given weights and values, solve the 0/1 knapsack problem and optimise its memory use.

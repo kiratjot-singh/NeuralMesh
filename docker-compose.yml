@@ -1,0 +1,38 @@
+services:
+  inference:
+    build:
+      context: .
+      dockerfile: inference-service/Dockerfile
+    env_file: inference-service/.env
+    volumes:
+      - cache:/app/inference-service/cache
+
+  gateway:
+    image: node:22-alpine
+    working_dir: /app
+    command: sh -c "npm ci --omit=dev && node src/index.js"
+    environment:
+      HOST: 0.0.0.0
+      INFERENCE_SERVICE_URL: http://inference:8000
+    volumes:
+      - ./gateway:/app
+      - gateway_modules:/app/node_modules
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on: [inference]
+
+  dashboard:
+    image: node:22-alpine
+    working_dir: /app
+    command: sh -c "npm ci && npx vite build && npx vite preview --host 0.0.0.0 --port 5173"
+    volumes:
+      - ./dashboard:/app
+      - dashboard_modules:/app/node_modules
+    ports:
+      - "127.0.0.1:5173:5173"
+    depends_on: [gateway]
+
+volumes:
+  cache:
+  gateway_modules:
+  dashboard_modules:
