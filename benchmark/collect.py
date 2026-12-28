@@ -40,11 +40,15 @@ def judge(prompt, answer):
     return int(match.group(1)) if match else None
 
 
+def grade(answer, expected):
+    """10 if the final answer is exactly right, otherwise 1. No AI judge involved."""
+    found = re.findall(r"ANSWER:\W*(-?[\d,]+)", answer, re.IGNORECASE)
+    return 10 if found and found[-1].replace(",", "") == str(expected) else 1
+
+
 def main():
-    prompts = json.loads((ROOT / "benchmark" / "prompts.json").read_text(encoding="utf-8"))
-    extra = ROOT / "benchmark" / "extra_prompts.txt"
-    if extra.exists():
-        prompts += [{"prompt": line} for line in extra.read_text(encoding="utf-8").splitlines() if line.strip()]
+    hard = (ROOT / "benchmark" / "hard_prompts.jsonl").read_text(encoding="utf-8")
+    prompts = [json.loads(line) for line in hard.splitlines()]
     OUT.parent.mkdir(exist_ok=True)
     done = set()
     if OUT.exists():
@@ -61,7 +65,7 @@ def main():
                 try:
                     response, latency = ask(config["name"], prompt)
                     answer = response["message"]["content"]
-                    quality = judge(prompt, answer) if answer else None
+                    quality = grade(answer, item["answer"]) if answer else None
                 except Exception as error:
                     print(f"[{i}] {tier} failed: {error}")
                     continue

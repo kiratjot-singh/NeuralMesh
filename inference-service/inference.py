@@ -36,14 +36,19 @@ def get_predictor():
     return _predictor
 
 def run_inference(prompt: str, tier: str = "AUTO"):
+    total_start = time.perf_counter()
     # Cache and router see only the question; answers that used context are not cached
     prompt, _, context = prompt.partition(CONTEXT_MARK)
     # Pre-generate embedding ONCE to share across cache search and ML router
+    embed_start = time.perf_counter()
     embedding = cache.embedder.generate(prompt)
+    embedding_time_ms = round((time.perf_counter() - embed_start) * 1000, 2)
 
     # Always generate router prediction metadata so confidence/probabilities are populated
+    router_start = time.perf_counter()
     predictor = get_predictor()
     router_prediction = predictor.predict(prompt, precomputed_embedding=embedding)
+    router_time_ms = round((time.perf_counter() - router_start) * 1000, 2)
 
     if tier == "AUTO" or tier not in MODELS:
         tier = router_prediction["tier"]

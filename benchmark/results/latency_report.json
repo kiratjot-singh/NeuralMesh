@@ -1,0 +1,19 @@
+{
+  "uncached": {
+    "samples": 41,
+    "medianMs": 25230.3,
+    "p95Ms": 46222.9
+  },
+  "L1": {
+    "samples": 41,
+    "medianMs": 257.7,
+    "p95Ms": 514.7
+  },
+  "L2": {
+    "samples": 41,
+    "medianMs": 284.1,
+    "p95Ms": 539.5
+  },
+  "tier": "FAST",
+  "rewordedMisses": 0
+}

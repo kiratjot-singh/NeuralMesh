@@ -1,5 +1,6 @@
 from .embeddings import EmbeddingGenerator
 from .vector_store import VectorStore
+from .guard import safe_to_reuse
 from .sqlite_store import SQLiteStore
 
 
@@ -33,6 +34,8 @@ class CacheManager:
 
             record = self.sqlite_store.get_by_vector_index(int(index))
             if record is None or (model and record["model"] != model):
+                continue
+            if not safe_to_reuse(prompt, record["prompt"]):
                 continue
 
             self.sqlite_store.increment_hits(record["id"])

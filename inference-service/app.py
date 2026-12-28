@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 import json
+import logging
 import time
 from pathlib import Path
 
@@ -155,14 +156,19 @@ def inference(request: InferenceRequest):
     # 2. Execution & Metrics Tracking
     if request.stream:
         def event_generator():
-            for event in run_inference_stream(request.prompt, request.tier):
-                if isinstance(event, dict) and event.get("done"):
-                    if event.get("cacheHit"):
-                        limiter.metrics.record_cache_hit()
-                    else:
-                        limiter.metrics.record_cache_miss()
-                    limiter.metrics.finish_request(event.get("latencyMs", 0.0))
-                yield f"data: {json.dumps(event)}\n\n"
+            try:
+                for event in run_inference_stream(request.prompt, request.tier):
+                    if isinstance(event, dict) and event.get("done"):
+                        if event.get("cacheHit"):
+                            limiter.metrics.record_cache_hit()
+                        else:
+                            limiter.metrics.record_cache_miss()
+                        limiter.metrics.finish_request(event.get("latencyMs", 0.0))
+                    yield f"data: {json.dumps(event)}\n\n"
+            except Exception:
+                logging.exception("Stream failed")
+                error = {"done": True, "success": False, "error": "The model didn't respond. Please try again."}
+                yield f"data: {json.dumps(error)}\n\n"
 
         return StreamingResponse(event_generator(), media_type="text/event-stream")
     else:

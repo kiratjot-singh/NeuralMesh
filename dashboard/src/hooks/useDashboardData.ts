@@ -88,6 +88,12 @@ export const useDashboardData = () => {
         } catch (e) { }
       }
 
+      if (telemetryData && telemetryData.success === false) {
+        const message = telemetryData.error || "The model didn't respond. Please try again.";
+        onToken(`\n\n${message}`);
+        throw new Error(message); // logged below and not counted as a successful request
+      }
+
       if (telemetryData) {
         const now = new Date();
         const latencyMs = telemetryData.latencyMs || 0;
